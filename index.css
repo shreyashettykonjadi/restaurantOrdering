@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Smythe', Arial, sans-serif;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.header {
+    background-image: url('images/header.png');
+    background-size: cover;
+    background-position: center;
+    padding: 50px 30px;
+    color: white;
+    text-align: left;
+}
+
+.header h1 {
+    font-size: 39px;
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.header p {
+    font-size: 16px;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+.menu-container {
+    padding: 20px 30px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid #d2d2d2;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.menu-emoji {
+    font-size: 65px;
+}
+
+.menu-details h3 {
+    font-size: 28px;
+    color: #000;
+    margin-bottom: 5px;
+    font-weight: 400;
+}
+
+.menu-details p {
+    font-size: 16px;
+    color: #8b8b8b;
+}
+
+.menu-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.menu-price {
+    font-size: 20px;
+    color: #000;
+}
+
+.btn-add {
+    background: white;
+    border: 1.5px solid #dedede;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 32px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    line-height: 1;
+}
+
+.btn-add:hover {
+    background: #f5f5f5;
+}
+
+.item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-remove {
+    background: #fff;
+    border: 1px solid #dedede;
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    color: #000;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quantity-badge {
+    font-size: 16px;
+    color: #000;
+    min-width: 20px;
+    text-align: center;
+}
+
+.order-section {
+    background: #fff;
+    padding: 20px 30px 30px;
+    border-top: 1px solid #d2d2d2;
+    display: none;
+}
+
+.order-section.active {
+    display: block;
+}
+
+.order-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #000;
+    text-align: center;
+    font-weight: 700;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 28px;
+    color: #000;
+}
+
+.order-item-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-remove-order {
+    background: none;
+    border: none;
+    color: #bbbbbb;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 5px;
+}
+
+.order-item-price {
+    font-size: 20px;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 2px solid #393333;
+    font-size: 20px;
+    color: #000;
+}
+
+.btn-complete {
+    width: 100%;
+    padding: 18px;
+    background: #16db99;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.btn-complete:hover {
+    background: #13c587;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 3px;
+    width: 90%;
+    max-width: 520px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: #000;
+    font-weight: 700;
+}
+
+#payment-form input {
+    width: 100%;
+    padding: 15px;
+    border: 1.3px solid #757575;
+    border-radius: 3px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-family: inherit;
+}
+
+#payment-form input::placeholder {
+    color: #757575;
+}
+
+#payment-form input:focus {
+    outline: none;
+    border-color: #16db99;
+}
+
+.btn-pay {
+    width: 100%;
+    padding: 18px;
+    background: #16db99;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-pay:hover {
+    background: #13c587;
+}
+
+.success-message {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.success-message h2 {
+    color: #065f46;
+    margin-bottom: 10px;
+    font-size: 32px;
+    font-weight: 400;
+}
